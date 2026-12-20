@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT5 Partner Trading Dashboard</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142138;--line:#263650;--muted:#91a2bb;--text:#edf3ff;--gold:#e8b85b;--green:#35d39a;--red:#ff6f7d;--blue:#72a8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1a2b49 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.sidebar{width:245px;background:#0b1322;border-right:1px solid var(--line);padding:25px 17px;position:fixed;inset:0 auto 0 0;z-index:3}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 27px}.brandmark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#f4d18a,#b77b2d);color:#17120a;display:grid;place-items:center;font-weight:900;font-size:18px}.brand b{display:block;font-size:15px;letter-spacing:.3px}.brand small{color:var(--muted);font-size:11px}.navlabel{color:#657792;font-size:10px;letter-spacing:1.5px;font-weight:800;padding:12px 10px 8px}.nav a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#a8b7ce;padding:11px 12px;border-radius:10px;margin:3px 0;font-weight:600}.nav a.active,.nav a:hover{background:#17263d;color:#fff}.nav a.active{box-shadow:inset 3px 0 var(--gold)}.nav .ico{width:18px;text-align:center;color:var(--gold)}.sidefoot{position:absolute;bottom:22px;left:24px;right:24px;color:#71839e;font-size:11px;border-top:1px solid var(--line);padding-top:15px}.main{margin-left:245px;width:calc(100% - 245px);padding:28px 34px 55px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.6px;font-weight:800}.topbar h1{font-size:26px;margin:3px 0 0;letter-spacing:-.6px}.topright{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);background:#101b2d;color:#b9c7da;padding:8px 12px;border-radius:30px;font-size:12px}.pill strong{color:var(--green)}.mobilemenu{display:none}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:linear-gradient(145deg,rgba(20,33,56,.96),rgba(13,23,39,.98));border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 10px 30px #0002}.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.staticon{width:31px;height:31px;border-radius:9px;background:#26334a;display:grid;place-items:center;color:var(--gold)}.statvalue{font-size:25px;font-weight:750;letter-spacing:-.6px;margin:10px 0 2px;font-variant-numeric:tabular-nums}.statnote{font-size:11px;color:var(--muted)}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.gold{color:var(--gold)}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 13px}.sectionhead h2{font-size:16px;margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.cols{grid-template-columns:minmax(0,1.4fr) minmax(290px,.8fr);margin-bottom:18px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:#aab9cf;font-size:11px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;background:#091321;border:1px solid #2b3c57;border-radius:9px;padding:11px 12px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8b85b1b}.hint{font-size:11px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#1a2b45;color:#eaf1ff;font-weight:700}.btn.primary{background:linear-gradient(135deg,#f2cd83,#c18a3b);border:0;color:#17120a}.btn:hover{filter:brightness(1.1)}.btn.danger{color:#ff9ca5;border-color:#65313c;background:#2b1821}.splitcards{display:grid;grid-template-columns:1fr 1fr;gap:11px}.partner{background:#0b1626;border:1px solid var(--line);border-radius:12px;padding:14px}.partner .name{font-size:12px;color:var(--muted)}.partner .amount{font-size:22px;font-weight:750;margin:4px 0}.partner .share{font-size:11px;color:var(--gold)}.bar{height:7px;background:#26344a;border-radius:10px;overflow:hidden;margin-top:12px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#d69c4b,#f0d18c);border-radius:10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:820px}th,td{padding:12px 13px;text-align:right;border-bottom:1px solid #23334a;font-variant-numeric:tabular-nums;white-space:nowrap}th{background:#101c30;color:#91a2bb;font-size:10px;letter-spacing:.7px;text-transform:uppercase}td{font-size:12px;color:#dce6f6}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}tbody tr:hover{background:#ffffff08}.empty{text-align:center!important;color:var(--muted);padding:30px}.tag{font-size:10px;border-radius:20px;padding:4px 8px;background:#173b35;color:#7be0b6}.tag.loss{background:#43232d;color:#ff9ca5}.tag.flat{background:#26334a;color:#aebbd0}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.note{border:1px solid #4a3b22;background:#211d16;color:#d9c59f;padding:12px 14px;border-radius:10px;font-size:11px;margin-top:15px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:11px}.right{text-align:right}.filters{display:flex;gap:8px;align-items:center}.filters select{background:#0b1626;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}.mobilebar{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.main{padding:24px}.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px)}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.2s;width:245px}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px 14px 40px}.mobilebar{display:block}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.topright .pill{display:none}.stats{gap:9px}.card{padding:14px}.statvalue{font-size:21px}.two{grid-template-columns:1fr}.formgrid{gap:9px}.splitcards{gap:8px}.partner{padding:11px}.partner .amount{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">M</div><div><b>MT5 PARTNER</b><small>TRADING PERFORMANCE</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <a href="#overview" class="active"><span class="ico">▦</span>Overview</a>
+  <a href="#daily-entry"><span class="ico">＋</span>Daily Entry</a>
+  <a href="#partner-report"><span class="ico">◈</span>Partner Report</a>
+  <a href="#history"><span class="ico">▤</span>Trade History</a>
+ </nav>
+ <div class="navlabel">DATA</div>
+ <nav class="nav"><a href="#settings"><span class="ico">⚙</span>Account Setup</a></nav>
+ <div class="sidefoot">PRIVATE DASHBOARD<br><span class="gold">●</span> Data saved in this browser</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div><div class="eyebrow">MT5 • PARTNERSHIP ACCOUNT</div><h1>Trading Dashboard</h1><div class="muted small">Track daily performance and each partner's share.</div></div>
+  <div class="topright"><span class="pill">Trading schedule <strong>5 days / week</strong></span><button class="btn mobilebar" id="menuBtn">☰</button></div>
+ </header>
+ <section id="overview">
+  <div class="grid stats">
+   <div class="card"><div class="stathead">Current account balance <span class="staticon">＄</span></div><div class="statvalue" id="currentTotal">$1,410.00</div><div class="statnote" id="lastUpdate">Initial combined capital</div></div>
+   <div class="card"><div class="stathead">Total net P/L <span class="staticon">↗</span></div><div class="statvalue" id="totalPL">$0.00</div><div class="statnote">Since starting capital</div></div>
+   <div class="card"><div class="stathead">Trading days recorded <span class="staticon">▣</span></div><div class="statvalue" id="daysCount">0 / 60</div><div class="statnote">Weekends excluded from target</div></div>
+   <div class="card"><div class="stathead">Overall return <span class="staticon">％</span></div><div class="statvalue" id="overallReturn">0.00%</div><div class="statnote">Based on combined account</div></div>
+  </div>
+  <div class="grid cols">
+   <div class="card">
+    <div class="sectionhead"><div><h2>Partner balance allocation</h2><p>Profit and loss allocated by starting contribution.</p></div><span class="tag">Live split</span></div>
+    <div class="splitcards">
+     <div class="partner"><div class="name">YOUR BALANCE</div><div class="amount" id="youBalance">$900.00</div><div class="share" id="youShare">63.83% ownership</div><div class="bar"><span id="youBar" style="width:63.83%"></span></div></div>
+     <div class="partner"><div class="name">SALAUDIN'S BALANCE</div><div class="amount" id="salaudinBalance">$510.00</div><div class="share" id="salaudinShare">36.17% ownership</div><div class="bar"><span id="salaudinBar" style="width:36.17%"></span></div></div>
+    </div>
+    <div class="note">Allocation assumes both partners share one MT5 account and all profits/losses are split in proportion to the original $900 / $510 contributions. Withdrawals or deposits must be recorded separately to keep the split accurate.</div>
+   </div>
+   <div class="card">
+    <div class="sectionhead"><div><h2>Account snapshot</h2><p>Latest recorded session</p></div></div>
+    <div class="formgrid">
+     <div><div class="muted small">Your P/L to date</div><div class="statvalue" id="youPL">$0.00</div></div>
+     <div><div class="muted small">Salaudin P/L to date</div><div class="statvalue" id="salaudinPL">$0.00</div></div>
+     <div><div class="muted small">Your share of account</div><div class="statvalue" id="youCurrentPct">63.83%</div></div>
+     <div><div class="muted small">Salaudin share</div><div class="statvalue" id="salaudinCurrentPct">36.17%</div></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="daily-entry" class="card" style="margin-bottom:18px">
+  <div class="sectionhead"><div><h2>Daily trading entry</h2><p>Enter the actual MT5 opening and closing balance for each trading session.</p></div><span class="tag">Mon – Fri</span></div>
+  <form id="entryForm">
+   <div class="formgrid">
+    <div class="field"><label for="tradeDate">TRADING DATE</label><input id="tradeDate" type="date" required></div>
+    <div class="field"><label for="sessionNo">TRADING DAY #</label><input id="sessionNo" type="text" readonly value="1" /></div>
+    <div class="field"><label for="openBalance">OPENING BALANCE (USD)</label><input id="openBalance" type="number" min="0" step="0.01" placeholder="e.g. 1410.00" required></div>
+    <div class="field"><label for="closeBalance">CLOSING BALANCE (USD)</label><input id="closeBalance" type="number" min="0" step="0.01" placeholder="e.g. 1551.00" required></div>
+   </div>
+   <div class="hint">Daily P/L = closing balance − opening balance. Enter the real closing balance after the session; do not enter a target or estimated profit.</div>
+   <div class="actions"><button class="btn primary" type="submit" id="saveBtn">Save daily report</button><button class="btn" type="button" id="clearForm">Clear fields</button><span class="muted small" id="formStatus" style="align-self:center"></span></div>
+  </form>
+ </section>
+ <section id="partner-report" style="margin-bottom:18px">
+  <div class="sectionhead"><div><h2>Individual partner report</h2><p>Each daily result is divided using the original ownership ratio.</p></div></div>
+  <div class="grid two">
+   <div class="card"><div class="sectionhead"><div><h2>Your report</h2><p>Starting capital: $900.00</p></div></div><div class="statvalue" id="youCurrent">$900.00</div><div class="muted small">Current allocated balance</div><div class="formgrid" style="margin-top:14px"><div><div class="muted small">Total profit / loss</div><b id="youNet" class="positive">$0.00</b></div><div><div class="muted small">Return</div><b id="youReturn">0.00%</b></div></div></div>
+   <div class="card"><div class="sectionhead"><div><h2>Salaudin's report</h2><p>Starting capital: $510.00</p></div></div><div class="statvalue" id="salaudinCurrent">$510.00</div><div class="muted small">Current allocated balance</div><div class="formgrid" style="margin-top:14px"><div><div class="muted small">Total profit / loss</div><b id="salaudinNet" class="positive">$0.00</b></div><div><div class="muted small">Return</div><b id="salaudinReturn">0.00%</b></div></div></div>
+  </div>
+ </section>
+ <section id="history" class="card" style="margin-bottom:18px">
+  <div class="sectionhead"><div><h2>Daily trade history</h2><p>Opening, closing, profit/loss and partner-wise allocation.</p></div><div class="filters"><button class="btn" id="exportBtn">Export CSV ↓</button></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Day / Date</th><th>Opening</th><th>Closing</th><th>Net P/L</th><th>Return</th><th>Your closing share</th><th>Salaudin closing share</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="8" class="empty">No daily reports yet. Add your first session above.</td></tr></tbody></table></div>
+ </section>
+ <section id="settings" class="card">
+  <div class="sectionhead"><div><h2>Account setup</h2><p>Starting capital and ownership allocation.</p></div></div>
+  <div class="formgrid">
+   <div class="field"><label>YOUR INITIAL CONTRIBUTION (USD)</label><input id="initialYou" type="number" min="0.01" step="0.01" value="900"></div>
+   <div class="field"><label>SALAUDIN INITIAL CONTRIBUTION (USD)</label><input id="initialSalaudin" type="number" min="0.01" step="0.01" value="510"></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="saveSettings">Save account setup</button><button class="btn danger" id="resetAll">Reset all reports</button></div>
+  <div class="hint">Changing initial contributions recalculates ownership for all saved daily reports. Reset permanently clears this dashboard's locally saved records.</div>
+ </section>
+ <div class="muted small" style="text-align:center;margin-top:20px">MT5 PARTNER DASHBOARD • USD • Data is stored locally in this browser on this device.</div>
+</main>
+</div>
+<script>
+const KEY='mt5_partner_dashboard_v1';
+const $=id=>document.getElementById(id);
+let state={you:900,salaudin:510,records:[]},editing=null;
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=n=>(Number(n||0)).toFixed(2)+'%';
+const signClass=n=>n>0?'positive':n<0?'negative':'';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.records)){state={you:Number(s.you)||900,salaudin:Number(s.salaudin)||510,records:s.records};}}catch(e){}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
+function ratios(){const t=state.you+state.salaudin;return {you:state.you/t,salaudin:state.salaudin/t,total:t};}
+function sorted(){return [...state.records].sort((a,b)=>a.date.localeCompare(b.date));}
+function totalPL(){return state.records.reduce((sum,r)=>sum+r.pl,0);}
+function render(){
+ const r=ratios(),pl=totalPL(),latest=sorted().at(-1),total=r.total+pl,youNow=state.you+pl*r.you,salNow=state.salaudin+pl*r.salaudin;
+ $('currentTotal').textContent=money(total);$('totalPL').textContent=money(pl);$('totalPL').className='statvalue '+signClass(pl);
+ $('daysCount').textContent=state.records.length+' / 60';$('overallReturn').textContent=pct(pl/r.total*100);$('overallReturn').className='statvalue '+signClass(pl);
+ $('lastUpdate').textContent=latest?'Last entry: '+latest.date:'Initial combined capital';
+ $('youBalance').textContent=money(youNow);$('salaudinBalance').textContent=money(salNow);
+ $('youShare').textContent=pct(r.you*100)+' ownership';$('salaudinShare').textContent=pct(r.salaudin*100)+' ownership';
+ $('youBar').style.width=(r.you*100)+'%';$('salaudinBar').style.width=(r.salaudin*100)+'%';
+ const yp=pl*r.you,sp=pl*r.salaudin;
+ $('youPL').textContent=money(yp);$('youPL').className='statvalue '+signClass(yp);$('salaudinPL').textContent=money(sp);$('salaudinPL').className='statvalue '+signClass(sp);
+ $('youCurrentPct').textContent=pct(youNow/total*100);$('salaudinCurrentPct').textContent=pct(salNow/total*100);
+ $('youCurrent').textContent=money(youNow);$('salaudinCurrent').textContent=money(salNow);
+ $('youNet').textContent=money(yp);$('youNet').className=signClass(yp);$('salaudinNet').textContent=money(sp);$('salaudinNet').className=signClass(sp);
+ $('youReturn').textContent=pct(yp/state.you*100);$('salaudinReturn').textContent=pct(sp/state.salaudin*100);
+ const body=$('historyBody'),rows=sorted();
+ if(!rows.length){body.innerHTML='<tr><td colspan="8" class="empty">No daily reports yet. Add your first session above.</td></tr>';}
+ else{body.innerHTML=rows.map((x,i)=>{const day=i+1,ypd=x.pl*r.you,spd=x.pl*r.salaudin,cls=x.pl>0?'tag':x.pl<0?'tag loss':'tag flat';return `<tr><td><b>Day ${day}</b><br><span class="muted">${x.date}</span></td><td>${money(x.open)}</td><td>${money(x.close)}</td><td class="${signClass(x.pl)}"><b>${x.pl>=0?'+':''}${money(x.pl)}</b></td><td class="${signClass(x.rate)}">${x.rate>=0?'+':''}${pct(x.rate)}</td><td>${money(x.youClose)}</td><td>${money(x.salClose)}</td><td><button class="btn" style="padding:5px 8px;font-size:10px" onclick="editRecord('${x.date}')">Edit</button> <button class="btn danger" style="padding:5px 8px;font-size:10px" onclick="deleteRecord('${x.date}')">×</button></td></tr>`}).join('');}
+ $('initialYou').value=state.you;$('initialSalaudin').value=state.salaudin;
+ $('sessionNo').value=editing?'Editing':String(state.records.length+1);
+}
+function calcRecord(date,open,close){const r=ratios(),pl=close-open;return {date,open,close,pl,rate:open?pl/open*100:0,youClose:state.you+pl*r.you,salClose:state.salaudin+pl*r.salaudin};}
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const date=$('tradeDate').value,open=Number($('openBalance').value),close=Number($('closeBalance').value);if(!date||!Number.isFinite(open)||!Number.isFinite(close)||open<0||close<0){$('formStatus').textContent='Enter valid balances and date.';return;}const weekday=new Date(date+'T12:00:00').getDay();if(weekday===0||weekday===6){$('formStatus').textContent='Please choose a weekday (Monday–Friday).';return;}if(!editing&&state.records.some(x=>x.date===date)){if(!confirm('A report exists for this date. Replace it?'))return;}if(editing&&editing!==date)state.records=state.records.filter(x=>x.date!==editing);state.records=state.records.filter(x=>x.date!==date);state.records.push(calcRecord(date,open,close));state.records.sort((a,b)=>a.date.localeCompare(b.date));persist();editing=null;$('entryForm').reset();$('tradeDate').value=new Date().toISOString().slice(0,10);$('formStatus').textContent='Daily report saved.';render();});
+window.editRecord=date=>{const x=state.records.find(z=>z.date===date);if(!x)return;editing=date;$('tradeDate').value=x.date;$('openBalance').value=x.open;$('closeBalance').value=x.close;$('formStatus').textContent='Editing '+date+' — save to update.';$('sessionNo').value='Editing';location.hash='#daily-entry';};
+window.deleteRecord=date=>{if(!confirm('Delete the report for '+date+'?'))return;state.records=state.records.filter(x=>x.date!==date);persist();render();};
+$('clearForm').onclick=()=>{editing=null;$('entryForm').reset();$('tradeDate').value=new Date().toISOString().slice(0,10);$('formStatus').textContent='';render();};
+$('saveSettings').onclick=()=>{const y=Number($('initialYou').value),s=Number($('initialSalaudin').value);if(y<=0||s<=0||!Number.isFinite(y+s)){alert('Both contributions must be greater than zero.');return;}if(!confirm('Update starting contributions and recalculate the partner split for all reports?'))return;state.you=y;state.salaudin=s;persist();render();};
+$('resetAll').onclick=()=>{if(!confirm('This will permanently delete all daily reports and reset the partners to $900 and $510. Continue?'))return;state={you:900,salaudin:510,records:[]};editing=null;persist();render();};
+$('exportBtn').onclick=()=>{if(!state.records.length){alert('There are no reports to export yet.');return;}const rows=[['Date','Opening balance USD','Closing balance USD','Net P/L USD','Return %','Your closing share USD','Salaudin closing share USD'],...sorted().map(x=>[x.date,x.open.toFixed(2),x.close.toFixed(2),x.pl.toFixed(2),x.rate.toFixed(2),x.youClose.toFixed(2),x.salClose.toFixed(2)])];const csv=rows.map(r=>r.join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mt5-partner-daily-report.csv';a.click();URL.revokeObjectURL(url);};
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{$('sidebar').classList.remove('open');document.querySelectorAll('.nav a').forEach(n=>n.classList.remove('active'));a.classList.add('active');}));
+load();$('tradeDate').value=new Date().toISOString().slice(0,10);render();
+</script>
+</body></html>
